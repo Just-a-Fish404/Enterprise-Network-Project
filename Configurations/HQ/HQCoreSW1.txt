@@ -1,0 +1,163 @@
+Current configuration : 2767 bytes
+!
+version 17.6
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname HQCoreSW1
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+ptp mode e2etransparent
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1,10,20,30,40,50 priority 24576
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet1/1
+!
+interface GigabitEthernet1/2
+!
+interface GigabitEthernet1/3
+ no switchport
+ ip address 10.10.254.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/4
+ no switchport
+ ip address 10.10.254.10 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/5
+ switchport trunk allowed vlan 10,20,30,40,50
+ switchport mode trunk
+!
+interface GigabitEthernet1/6
+ switchport trunk allowed vlan 10,20,30,40,50
+ switchport mode trunk
+!
+interface GigabitEthernet1/7
+ switchport trunk allowed vlan 10,20,30,40,50
+ switchport mode trunk
+!
+interface GigabitEthernet1/8
+ switchport trunk allowed vlan 10,20,30,40,50,99
+ switchport mode trunk
+!
+interface GigabitEthernet1/9
+!
+interface GigabitEthernet1/10
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description IT_GATEWAY
+ mac-address 0001.9646.5901
+ ip address 10.10.10.2 255.255.255.0
+ ip helper-address 10.10.40.10
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+!
+interface Vlan20
+ description MARKETING_GATEWAY
+ mac-address 0001.9646.5902
+ ip address 10.10.20.2 255.255.255.0
+ ip helper-address 10.10.40.10
+ standby 20 ip 10.10.20.1
+ standby 20 priority 110
+ standby 20 preempt
+ standby 10 preempt
+!
+interface Vlan30
+ description FINANCE_GATEWAY
+ mac-address 0001.9646.5903
+ ip address 10.10.30.2 255.255.255.0
+ ip helper-address 10.10.40.10
+ standby 30 ip 10.10.30.1
+ standby 30 priority 110
+ standby 30 preempt
+!
+interface Vlan40
+ description SERVER_GATEWAY
+ mac-address 0001.9646.5904
+ ip address 10.10.40.2 255.255.255.0
+ standby 40 ip 10.10.40.1
+ standby 40 priority 110
+ standby 40 preempt
+!
+interface Vlan50
+ description IOT_GATEWAY
+ mac-address 0001.9646.5905
+ ip address 10.10.50.2 255.255.255.0
+ ip helper-address 10.10.40.10
+ standby 50 ip 10.10.50.1
+ standby 50 priority 110
+ standby 50 preempt
+!
+router ospf 1
+ router-id 4.4.4.4
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet1/3
+ no passive-interface GigabitEthernet1/4
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 0
+ network 10.10.30.0 0.0.0.255 area 0
+ network 10.10.40.0 0.0.0.255 area 0
+ network 10.10.50.0 0.0.0.255 area 0
+ network 10.10.99.0 0.0.0.255 area 0
+ network 10.10.254.0 0.0.0.3 area 0
+ network 10.10.254.8 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end

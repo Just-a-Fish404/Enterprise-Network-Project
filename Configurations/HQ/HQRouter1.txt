@@ -1,0 +1,103 @@
+Current configuration : 1124 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname HQRouter1
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ description LINK_TO_CORE1
+ ip address 10.10.254.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description WAN_TO_BRANCH
+ ip address 10.10.254.21 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Ethernet1/0
+ description LINK_TO_CORE_2
+ ip address 10.10.254.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Ethernet1/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Ethernet1/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Ethernet1/3
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 10.10.254.0 0.0.0.3 area 0
+ network 10.10.254.4 0.0.0.3 area 0
+ network 10.10.254.20 0.0.0.3 area 0
+ network 10.10.254.24 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
